@@ -1,0 +1,30 @@
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\appsettings.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\RazorPage Test.staticwebassets.runtime.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\RazorPage Test.exe
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\RazorPage Test.deps.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\RazorPage Test.runtimeconfig.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\RazorPage Test.dll
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\bin\Debug\net8.0\RazorPage Test.pdb
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.AssemblyInfoInputs.cache
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.AssemblyInfo.cs
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.csproj.CoreCompileInputs.cache
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.RazorAssemblyInfo.cache
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.RazorAssemblyInfo.cs
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\staticwebassets\msbuild.RazorPage Test.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\staticwebassets\msbuild.build.RazorPage Test.props
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.RazorPage Test.props
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.RazorPage Test.props
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\scopedcss\bundle\RazorPage Test.styles.css
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\scopedcss\projectbundle\RazorPage Test.bundle.scp.css
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.dll
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\refint\RazorPage Test.dll
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.pdb
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\RazorPage Test.genruntimeconfig.cache
+C:\Users\c3356\source\repos\RazorPage Test\RazorPage Test\obj\Debug\net8.0\ref\RazorPage Test.dll

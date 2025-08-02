@@ -1,0 +1,171 @@
+﻿@model RazorPage_Test.Models.Login.MultiSelectViewModel
+
+@{
+    // ไม่ต้องสร้างตัวแปร instanceId และ submitPath ตรงนี้แล้ว
+    // เพราะเราจะเรียกใช้จาก Model.optionTest1 โดยตรง
+}
+
+<div id="multiSelectContainer_@Model.optionTest1.InstanceId">
+    <div class="row">
+        <div class="col-md-4 border-end pe-3">
+            <h5>Main Options</h5>
+            @foreach (var item in @Model.optionTest1.OptionGroup)
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input main-option" type="checkbox"
+                           id="main_@item.Value"
+                           data-sub-id="sub_@item.Value">
+                    <label class="form-check-label">@item.Name</label> @* แก้ไข: ลบ for attribute *@
+                </div>
+            }
+        </div>
+        <div class="col-md-4 border-end px-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>Sub Options</h5>
+                <div>
+                    ทั้งหมด
+                    <input class="form-check-input" type="checkbox" id="uncheckedAllSub_@Model.optionTest1.InstanceId">
+                </div>
+            </div>
+
+            @foreach (var item in @Model.optionTest1.OptionGroup)
+            {
+                <div class="sub-options" id="sub_@item.Value" style="display: none;">
+                    @foreach (var sub in item.SubOptionsitem)
+                    {
+                        <div class="form-check mb-1">
+                            <input class="form-check-input sub-option" type="checkbox"
+                                   id="sub_@sub.Value" value="@sub.Value">
+                            <label class="form-check-label">@sub.Name</label> @* แก้ไข: ลบ for attribute *@
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        <div class="col-md-4 ps-3">
+            <h5>รายการที่เลือกไว้ <span id="selected-count_@Model.optionTest1.InstanceId" class="badge bg-secondary ms-2">0</span></h5>
+            <div class="bg-light p-3 rounded">
+                <strong>ทั้งหมด:</strong>
+                <div id="selected-global-container_@Model.optionTest1.InstanceId" class=" gap-2 mt-2"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12 text-end">
+            <button type="button" id="submitSelectedOptions_@Model.optionTest1.InstanceId" class="btn btn-primary">ตกลง</button>
+        </div>
+    </div>
+</div>
+<div id="multiSelectContainer_@Model.optionTest2.InstanceId">
+    <div class="row">
+        <div class="col-md-4 border-end pe-3">
+            <h5>Main Options</h5>
+            @foreach (var item in @Model.optionTest2.OptionGroup)
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input main-option" type="checkbox"
+                           id="main_@item.Value"
+                           data-sub-id="sub_@item.Value">
+                    <label class="form-check-label">@item.Name</label> @* แก้ไข: ลบ for attribute *@
+                </div>
+            }
+        </div>
+        <div class="col-md-4 border-end px-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>Sub Options</h5>
+                <div>
+                    ทั้งหมด
+                    <input class="form-check-input" type="checkbox" id="uncheckedAllSub_@Model.optionTest2.InstanceId">
+                </div>
+            </div>
+
+            @foreach (var item in @Model.optionTest2.OptionGroup)
+            {
+                <div class="sub-options" id="sub_@item.Value" style="display: none;">
+                    @foreach (var sub in item.SubOptionsitem)
+                    {
+                        <div class="form-check mb-1">
+                            <input class="form-check-input sub-option" type="checkbox"
+                                   id="sub_@sub.Value" value="@sub.Value">
+                            <label class="form-check-label">@sub.Name</label> @* แก้ไข: ลบ for attribute *@
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        <div class="col-md-4 ps-3">
+            <h5>รายการที่เลือกไว้ <span id="selected-count_@Model.optionTest2.InstanceId" class="badge bg-secondary ms-2">0</span></h5>
+            <div class="bg-light p-3 rounded">
+                <strong>ทั้งหมด:</strong>
+                <div id="selected-global-container_@Model.optionTest2.InstanceId" class=" gap-2 mt-2"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12 text-end">
+            <button type="button" id="submitSelectedOptions_@Model.optionTest2.InstanceId" class="btn btn-primary">ตกลง</button>
+        </div>
+    </div>
+</div>
+<div id="directSelectContainer_@Model.optionTest3.InstanceId">
+    <div class="row">
+        <div class="col-md-6 pe-3">
+            <h5>Direct Select Options</h5>
+            @foreach (var item in @Model.optionTest3.MainOptions) @* ใช้ MainOptions จาก DirectSelectInstance *@
+            {
+                <div class="form-check mb-2">
+                    <input type="checkbox" id="main_@item.Value" class="form-check-input direct-select-item"
+                    @(item.IsSelected ? "checked" : "")> @* ตั้งค่า IsSelected จาก Model *@
+                    <label class="form-check-label">@item.Name</label> @* แก้ไข: ลบ for attribute *@
+                </div>
+            }
+        </div>
+        <div class="col-md-6 ps-3">
+            <h5>รายการที่เลือกไว้ <span id="selected-count_@Model.optionTest3.InstanceId" class="badge bg-secondary ms-2">0</span></h5>
+            <div class="bg-light p-3 rounded">
+                <strong>ทั้งหมด:</strong>
+                <div id="selected-display-container_@Model.optionTest3.InstanceId" class=" gap-2 mt-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12 text-end">
+            <button type="button" id="submitSelectedOptions_@Model.optionTest3.InstanceId" class="btn btn-primary">ตกลง</button>
+        </div>
+    </div>
+</div>
+<script src="~/js/multiSelectComponent.js"></script>
+<script src="~/js/directSelectComponent.js"></script> @* ตรวจสอบให้แน่ใจว่าชื่อไฟล์ตรงกับ DirectSelectComponent *@
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        new MultiSelectComponent('multiSelectContainer_@Model.optionTest1.InstanceId', {
+            submitUrl: '@Model.optionTest1.CustomSubmitUrl',
+            uncheckedAllSubId: 'uncheckedAllSub_@Model.optionTest1.InstanceId',
+            selectedCountId: 'selected-count_@Model.optionTest1.InstanceId',
+            selectedGlobalContainerId: 'selected-global-container_@Model.optionTest1.InstanceId',
+            submitButtonId: 'submitSelectedOptions_@Model.optionTest1.InstanceId'
+        });
+
+        new MultiSelectComponent('multiSelectContainer_@Model.optionTest2.InstanceId', {
+            submitUrl: '@Model.optionTest2.CustomSubmitUrl',
+            uncheckedAllSubId: 'uncheckedAllSub_@Model.optionTest2.InstanceId',
+            selectedCountId: 'selected-count_@Model.optionTest2.InstanceId',
+            selectedGlobalContainerId: 'selected-global-container_@Model.optionTest2.InstanceId',
+            submitButtonId: 'submitSelectedOptions_@Model.optionTest2.InstanceId'
+        });
+
+        new DirectSelectComponent('directSelectContainer_@Model.optionTest3.InstanceId', {
+            submitUrl: '@Model.optionTest3.CustomSubmitUrl',
+            selectItemSelector: '.direct-select-item',
+            selectedCountId: 'selected-count_@Model.optionTest3.InstanceId',
+            selectedDisplayContainerId: 'selected-display-container_@Model.optionTest3.InstanceId',
+            submitButtonId: 'submitSelectedOptions_@Model.optionTest3.InstanceId'
+        });
+    });
+</script>

@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<script>
+    $(function () {
+        const authToken = @Html.Raw(Json.Serialize(TempData["AuthToken"]))
+        console.log('Auth Token ถูกบันทึกใน Local Storage แล้ว:', authToken)
+        localStorage.setItem("accessToken", authToken)
+    })
+
+</script>
