@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\RazorPage Test\\RazorPage Test.csproj",
+      "projectUniqueName": "C:\\Users\\c3356\\OneDrive\\เดสก์ท็อป\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\RazorPage Test.csproj",
       "projectName": "RazorPage Test",
-      "projectPath": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\RazorPage Test\\RazorPage Test.csproj",
+      "projectPath": "C:\\Users\\c3356\\OneDrive\\เดสก์ท็อป\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\RazorPage Test.csproj",
       "packagesPath": "C:\\Users\\c3356\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\RazorPage Test\\obj\\",
+      "outputPath": "C:\\Users\\c3356\\OneDrive\\เดสก์ท็อป\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\c3356\\AppData\\Roaming\\NuGet\\NuGet.Config",

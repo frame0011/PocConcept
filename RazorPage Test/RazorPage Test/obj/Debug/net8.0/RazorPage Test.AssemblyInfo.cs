@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RazorPage Test")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d33c3cb99b088c0d8fb90b74a6a01a7eb4a4e70")]
 [assembly: System.Reflection.AssemblyProductAttribute("RazorPage Test")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RazorPage Test")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

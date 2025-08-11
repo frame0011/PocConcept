@@ -9,7 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\js\fullCalendar - Copy.js" />
+    <Content Remove="wwwroot\js\fullCalendar.js" />
     <Content Remove="wwwroot\js\multiSelectComponent.js" />
+    <Content Remove="wwwroot\js\searchSelected.js" />
   </ItemGroup>
 
   <ItemGroup>
@@ -17,6 +20,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="wwwroot\js\fullCalendar - Copy.js" />
+    <None Include="wwwroot\js\searchSelected.js" />
+    <None Include="wwwroot\js\fullCalendar.js" />
     <None Include="wwwroot\js\multiSelectComponent.js" />
   </ItemGroup>
 

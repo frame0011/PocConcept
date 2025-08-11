@@ -3,6 +3,34 @@ using System.Collections.Generic;
 
 namespace RazorPage_Test.Models.Login
 {
+
+
+
+    public class DateDetail
+    {
+        public DateTime date { get; set; }
+        public bool isPurchasable { get; set; }
+        public bool isSellable { get; set; }
+        public bool isDividendPaid { get; set; }
+        public bool isHoliday { get; set; }
+    }
+
+    public class MonthData
+    {
+        public int month { get; set; }
+        public List<DateDetail> dates { get; set; }
+    }
+
+    public class FullCalendarEvent
+    {
+        public string title { get; set; }
+        public string start { get; set; }
+        public string className { get; set; }
+    }
+
+
+
+
     public class MultiSelectViewModel
     {
       public OptionInStance optionTest1 {  get; set; }

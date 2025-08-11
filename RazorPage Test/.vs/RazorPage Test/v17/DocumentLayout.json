@@ -1,14 +1,30 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\",
+  "WorkspaceRootPath": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\source\\repos\\razorpage test\\razorpage test\\models\\login\\loginuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\models\\login\\loginuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\onedrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\new folder\\pocconcept\\razorpage test\\razorpage test\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\source\\repos\\razorpage test\\razorpage test\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\onedrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\new folder\\pocconcept\\razorpage test\\razorpage test\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\onedrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\new folder\\pocconcept\\razorpage test\\razorpage test\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\onedrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\new folder\\pocconcept\\razorpage test\\razorpage test\\wwwroot\\js\\login.js||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\wwwroot\\js\\login.js||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\onedrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\new folder\\pocconcept\\razorpage test\\razorpage test\\wwwroot\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\wwwroot\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|c:\\users\\c3356\\onedrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\new folder\\pocconcept\\razorpage test\\razorpage test\\wwwroot\\js\\fullcalendar.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{E6D257D8-3FCA-41E3-BCC1-D93B4E2CEE5C}|RazorPage Test\\RazorPage Test.csproj|solutionrelative:razorpage test\\wwwroot\\js\\fullcalendar.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,27 +39,79 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "LoginUser.cs",
-              "DocumentMoniker": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\RazorPage Test\\Models\\Login\\LoginUser.cs",
-              "RelativeDocumentMoniker": "RazorPage Test\\Models\\Login\\LoginUser.cs",
-              "ToolTip": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\RazorPage Test\\Models\\Login\\LoginUser.cs",
-              "RelativeToolTip": "RazorPage Test\\Models\\Login\\LoginUser.cs",
-              "ViewState": "AQIAACAAAAAAAAAAAAAqwAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-02T15:49:01.843Z",
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "RazorPage Test\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "RazorPage Test\\wwwroot\\css\\site.css",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-08-11T07:29:57.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "fullCalendar.js",
+              "DocumentMoniker": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\js\\fullCalendar.js",
+              "RelativeDocumentMoniker": "RazorPage Test\\wwwroot\\js\\fullCalendar.js",
+              "ToolTip": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\js\\fullCalendar.js",
+              "RelativeToolTip": "RazorPage Test\\wwwroot\\js\\fullCalendar.js",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAABJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-11T07:07:20.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "login.js",
+              "DocumentMoniker": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\js\\login.js",
+              "RelativeDocumentMoniker": "RazorPage Test\\wwwroot\\js\\login.js",
+              "ToolTip": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\js\\login.js",
+              "RelativeToolTip": "RazorPage Test\\wwwroot\\js\\login.js",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-11T06:37:41.381Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "login.js",
+              "DocumentMoniker": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\js\\login.js",
+              "RelativeDocumentMoniker": "RazorPage Test\\wwwroot\\js\\login.js",
+              "ToolTip": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\wwwroot\\js\\login.js",
+              "RelativeToolTip": "RazorPage Test\\wwwroot\\js\\login.js",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAABGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-11T06:30:29.76Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\Views\\Login\\Index.cshtml",
+              "RelativeDocumentMoniker": "RazorPage Test\\Views\\Login\\Index.cshtml",
+              "ToolTip": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\Views\\Login\\Index.cshtml",
+              "RelativeToolTip": "RazorPage Test\\Views\\Login\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAVAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-11T01:25:52.495Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "LoginController.cs",
-              "DocumentMoniker": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\RazorPage Test\\Controllers\\LoginController.cs",
-              "RelativeDocumentMoniker": "RazorPage Test\\Controllers\\LoginController.cs",
-              "ToolTip": "C:\\Users\\c3356\\source\\repos\\RazorPage Test\\RazorPage Test\\Controllers\\LoginController.cs",
-              "RelativeToolTip": "RazorPage Test\\Controllers\\LoginController.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-02T15:48:23.179Z",
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "RazorPage Test\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\c3356\\OneDrive\\\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B\\New folder\\PocConcept\\RazorPage Test\\RazorPage Test\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "RazorPage Test\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAD8AAAAAAAAAAAAAAFoAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-11T01:26:17.339Z",
               "EditorCaption": ""
             }
           ]

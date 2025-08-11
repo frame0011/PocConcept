@@ -33,7 +33,7 @@
             </div>
         </nav>
     </header>
-    <div class="container">
+    <div id="cns-content-wrapper">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
@@ -48,6 +48,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/@@fullcalendar/multimonth@5.11.3/main.min.js'></script>
+
+
+
     <script>
         var token = localStorage.getItem("accessToken")
         var navbar = document.getElementById("navBar")
@@ -63,3 +68,25 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+<style>
+    #cns-content-wrapper {
+        position: relative !important;
+        width: calc(100% - 247px);
+        margin-left: 232px;
+        transition: all .2s ease 0s;
+        margin-top: 70px;
+        margin-right: 15px;
+        max-height: 100vh;
+        overflow-y: scroll; /* Use 'scroll' to ensure content is scrollable */
+        border-radius: 50px 50px 0 0;
+        /* Hide scrollbar for various browsers */
+        -ms-overflow-style: none; /* IE and Edge (legacy) */
+        scrollbar-width: none; /* Firefox */
+    }
+
+        /* Hide scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+        #cns-content-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+</style>

@@ -1,171 +1,396 @@
-﻿@model RazorPage_Test.Models.Login.MultiSelectViewModel
+﻿@* @model RazorPage_Test.Models.Login.MultiSelectViewModel *@
+<script src="~/js/fullCalendar.js"></script>
+<script src="~/js/searchSelected.js"></script>
+<script src="~/js/login.js"></script>
 
-@{
-    // ไม่ต้องสร้างตัวแปร instanceId และ submitPath ตรงนี้แล้ว
-    // เพราะเราจะเรียกใช้จาก Model.optionTest1 โดยตรง
-}
 
-<div id="multiSelectContainer_@Model.optionTest1.InstanceId">
-    <div class="row">
-        <div class="col-md-4 border-end pe-3">
-            <h5>Main Options</h5>
-            @foreach (var item in @Model.optionTest1.OptionGroup)
-            {
-                <div class="form-check mb-2">
-                    <input class="form-check-input main-option" type="checkbox"
-                           id="main_@item.Value"
-                           data-sub-id="sub_@item.Value">
-                    <label class="form-check-label">@item.Name</label> @* แก้ไข: ลบ for attribute *@
-                </div>
+<style>
+
+    .calendar-nav-wrapper {
+        display: flex;
+        position:sticky;
+        z-index:1000;
+        justify-content: right; /* จัดกึ่งกลางปุ่มและปี */
+        align-items: center;
+        margin-bottom: 20px; /* เพิ่มระยะห่างด้านล่าง */
+
+    }
+
+    /* สไตล์สำหรับปุ่มนำทาง */
+    .calendar-nav-button {
+        background-color: transparent;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: #666;
+        padding: 5px 10px;
+        margin: 0 5px; /* เพิ่มระยะห่างระหว่างปุ่มกับปี */
+        transition: all 0.2s ease-in-out;
+    }
+
+        .calendar-nav-button:hover {
+            background-color: #f0f0f0;
+        }
+
+    /* สไตล์สำหรับปีที่แสดง */
+    .calendar-year-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #202020;
+        margin: 0 15px;
+    }
+
+    /* ปรับสไตล์ของเดือนใน multi-month view */
+    .fc-multimonth-header-row {
+        background-color: transparent;
+        border: none;
+    }
+
+    .fc-multimonth-header-cell {
+        text-align: center;
+        font-size: 1.2em;
+        font-weight: bold;
+        padding: 10px 0;
+    }
+
+    /* ปรับขนาดของปฏิทินรายเดือนแต่ละอันในมุมมอง multiMonth */
+    .fc-multimonth-month {
+        flex: 1 1 25%; /* ให้แต่ละเดือนมีความกว้าง 25% และยืดหยุ่นได้ */
+        margin: 10px; /* เพิ่มระยะห่างระหว่างเดือน */
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+    }
+
+    /* สไตล์สำหรับวันในสัปดาห์ (อ. จ. อ. ...) */
+    .fc-col-header-cell {
+        font-weight: bold;
+        color: #666;
+        padding: 5px 0;
+    }
+
+ 
+    /* --- โค้ด FullCalendar ที่เหลือเหมือนเดิม --- */
+    /* ลบ margin ด้านล่างของส่วนหัวปฏิทิน */
+    .fc-header-toolbar {
+        margin-bottom: 0 !important;
+    }
+
+    /* โค้ด CSS สำหรับเอาขอบออกทั้งหมด */
+    .fc-daygrid-body,
+    .fc-daygrid-day-frame,
+    .fc-daygrid-day,
+    .fc-scrollgrid-sync-table,
+    .fc-scrollgrid-sync-inner,
+    .fc-col-header-cell,
+    .fc-daygrid-day-number,
+    .fc-day-other .fc-daygrid-day-frame,
+    .fc-day-other .fc-daygrid-day-number,
+    .fc-daygrid-day-top,
+    .fc-daygrid-body-unbalanced .fc-daygrid-day-frame,
+    .fc-scrollgrid,
+    .fc-scrollgrid-section-liquid > td {
+        border: none !important;
+    }
+
+    .fc-daygrid-body-unbalanced .fc-daygrid-day-frame,
+    .fc-daygrid-day-frame {
+        border-right: none !important;
+    }
+
+    .fc-col-header {
+        border-bottom: none !important;
+    }
+
+    /* โค้ด CSS สำหรับเปลี่ยนสีตัวอักษร */
+    .fc-col-header-cell-cushion,
+    .fc-toolbar-title {
+        color: #202020 !important;
+    }
+
+    .fc-daygrid-day-number {
+        color: #202020 !important;
+        font-size: 0.9em;
+    }
+
+    .fc-day-past .fc-daygrid-day-number {
+        color: #dcdcdc !important;
+        opacity: 1 !important;
+    }
+
+    /* โค้ด CSS สำหรับวันที่เดือนก่อนหน้า/ถัดไป (disabled) */
+    .fc-day-other .fc-daygrid-day-number,
+    .fc-day-other .fc-daygrid-day-frame {
+        color: #dcdcdc !important;
+        cursor: default !important;
+        pointer-events: none;
+    }
+
+    .fc-day-other {
+        opacity: 1 !important;
+    }
+
+    /* ตั้งค่าขนาดตัวอักษร */
+    .fc-toolbar-title {
+        font-size: 1.2em;
+    }
+
+    .fc-col-header-cell-cushion {
+        font-size: 1em;
+    }
+
+    .fc-theme-standard .fc-scrollgrid {
+        border: none !important;
+    }
+
+    .fc-theme-standard td, .fc-theme-standard th {
+        border: none !important;
+    }
+    /* โค้ด CSS สำหรับวันที่ปัจจุบัน */
+    .fc-day-today {
+        background: none !important; /* ลบสีพื้นหลังเดิมออก */
+    }
+
+        /* สร้างวงกลมรอบวันที่ปัจจุบัน */
+        .fc-day-today .fc-daygrid-day-number {
+            position: relative;
+            z-index: 1; /* เพื่อให้กรอบวงกลมอยู่ด้านบนสุด */
+        }
+
+            .fc-day-today .fc-daygrid-day-number::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 30px; /* กำหนดขนาดของวงกลม */
+                height: 30px; /* กำหนดขนาดของวงกลม */
+                border: 2px solid #ffc107; /* สร้างเส้นขอบสีเหลือง */
+                border-radius: 50%; /* ทำให้เป็นวงกลม */
+                z-index: -1; /* ให้วงกลมอยู่ด้านหลังตัวเลขวันที่ */
             }
-        </div>
-        <div class="col-md-4 border-end px-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5>Sub Options</h5>
-                <div>
-                    ทั้งหมด
-                    <input class="form-check-input" type="checkbox" id="uncheckedAllSub_@Model.optionTest1.InstanceId">
-                </div>
-            </div>
 
-            @foreach (var item in @Model.optionTest1.OptionGroup)
-            {
-                <div class="sub-options" id="sub_@item.Value" style="display: none;">
-                    @foreach (var sub in item.SubOptionsitem)
-                    {
-                        <div class="form-check mb-1">
-                            <input class="form-check-input sub-option" type="checkbox"
-                                   id="sub_@sub.Value" value="@sub.Value">
-                            <label class="form-check-label">@sub.Name</label> @* แก้ไข: ลบ for attribute *@
-                        </div>
-                    }
-                </div>
-            }
-        </div>
-        <div class="col-md-4 ps-3">
-            <h5>รายการที่เลือกไว้ <span id="selected-count_@Model.optionTest1.InstanceId" class="badge bg-secondary ms-2">0</span></h5>
-            <div class="bg-light p-3 rounded">
-                <strong>ทั้งหมด:</strong>
-                <div id="selected-global-container_@Model.optionTest1.InstanceId" class=" gap-2 mt-2"></div>
-            </div>
-        </div>
+    .event-holiday  {
+        background-color: #ffc107; /* สีเหลือง */
+        color: #ffffff;
+        border-radius: 4px;
+        border: none;
+    }
 
-    </div>
+    .event-dividend {
+        background-color: rgb(3, 75, 187); /* สีเหลือง */
+        color: #ffffff;
+        width: .64286rem;
+        height: .35714rem;
+        clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%);
+    }
 
-    <div class="row mt-4">
-        <div class="col-12 text-end">
-            <button type="button" id="submitSelectedOptions_@Model.optionTest1.InstanceId" class="btn btn-primary">ตกลง</button>
-        </div>
-    </div>
-</div>
-<div id="multiSelectContainer_@Model.optionTest2.InstanceId">
-    <div class="row">
-        <div class="col-md-4 border-end pe-3">
-            <h5>Main Options</h5>
-            @foreach (var item in @Model.optionTest2.OptionGroup)
-            {
-                <div class="form-check mb-2">
-                    <input class="form-check-input main-option" type="checkbox"
-                           id="main_@item.Value"
-                           data-sub-id="sub_@item.Value">
-                    <label class="form-check-label">@item.Name</label> @* แก้ไข: ลบ for attribute *@
-                </div>
-            }
-        </div>
-        <div class="col-md-4 border-end px-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5>Sub Options</h5>
-                <div>
-                    ทั้งหมด
-                    <input class="form-check-input" type="checkbox" id="uncheckedAllSub_@Model.optionTest2.InstanceId">
-                </div>
-            </div>
+    .event-purchasable {
+        background-color:  rgb(163, 33, 142); /* สีเหลือง */
+        color: #ffffff;
+        width: .64286rem;
+        height: .35714rem;
+        clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%);
+    }
 
-            @foreach (var item in @Model.optionTest2.OptionGroup)
-            {
-                <div class="sub-options" id="sub_@item.Value" style="display: none;">
-                    @foreach (var sub in item.SubOptionsitem)
-                    {
-                        <div class="form-check mb-1">
-                            <input class="form-check-input sub-option" type="checkbox"
-                                   id="sub_@sub.Value" value="@sub.Value">
-                            <label class="form-check-label">@sub.Name</label> @* แก้ไข: ลบ for attribute *@
-                        </div>
-                    }
-                </div>
-            }
-        </div>
-        <div class="col-md-4 ps-3">
-            <h5>รายการที่เลือกไว้ <span id="selected-count_@Model.optionTest2.InstanceId" class="badge bg-secondary ms-2">0</span></h5>
-            <div class="bg-light p-3 rounded">
-                <strong>ทั้งหมด:</strong>
-                <div id="selected-global-container_@Model.optionTest2.InstanceId" class=" gap-2 mt-2"></div>
-            </div>
-        </div>
+    .event-sellable {
+        background-color: rgb(255, 80, 36); /* สีเหลือง */
+        color: #ffffff;
+        width: .64286rem;
+        height: .35714rem;
+        clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%);
+    }
 
-    </div>
+    /* กำหนดให้ cell แต่ละวันเป็น flex container */
+    .fc-daygrid-day-frame {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important; /* ให้ cell มีความสูงเต็มพื้นที่ */
+        justify-content: flex-start !important;
+    }
 
-    <div class="row mt-4">
-        <div class="col-12 text-end">
-            <button type="button" id="submitSelectedOptions_@Model.optionTest2.InstanceId" class="btn btn-primary">ตกลง</button>
-        </div>
-    </div>
-</div>
-<div id="directSelectContainer_@Model.optionTest3.InstanceId">
-    <div class="row">
-        <div class="col-md-6 pe-3">
-            <h5>Direct Select Options</h5>
-            @foreach (var item in @Model.optionTest3.MainOptions) @* ใช้ MainOptions จาก DirectSelectInstance *@
-            {
-                <div class="form-check mb-2">
-                    <input type="checkbox" id="main_@item.Value" class="form-check-input direct-select-item"
-                    @(item.IsSelected ? "checked" : "")> @* ตั้งค่า IsSelected จาก Model *@
-                    <label class="form-check-label">@item.Name</label> @* แก้ไข: ลบ for attribute *@
-                </div>
-            }
-        </div>
-        <div class="col-md-6 ps-3">
-            <h5>รายการที่เลือกไว้ <span id="selected-count_@Model.optionTest3.InstanceId" class="badge bg-secondary ms-2">0</span></h5>
-            <div class="bg-light p-3 rounded">
-                <strong>ทั้งหมด:</strong>
-                <div id="selected-display-container_@Model.optionTest3.InstanceId" class=" gap-2 mt-2"></div>
-            </div>
-        </div>
-    </div>
+    /* ปรับ container ของ event ภายใน cell */
+    .fc-daygrid-day-events {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-grow: 1 !important; /* ให้ event container ขยายได้เต็มพื้นที่ที่เหลือ */
+        width: 100% !important; /* ให้ event container มีความกว้างเต็มพื้นที่ */
+        align-items: center !important; /* จัด event ให้อยู่กึ่งกลางในแนวนอน */
+        margin-top: 5px !important; /* เพิ่มระยะห่างจากตัวเลขวันที่ */
+    }
 
-    <div class="row mt-4">
-        <div class="col-12 text-end">
-            <button type="button" id="submitSelectedOptions_@Model.optionTest3.InstanceId" class="btn btn-primary">ตกลง</button>
-        </div>
-    </div>
-</div>
-<script src="~/js/multiSelectComponent.js"></script>
-<script src="~/js/directSelectComponent.js"></script> @* ตรวจสอบให้แน่ใจว่าชื่อไฟล์ตรงกับ DirectSelectComponent *@
+    /* ปรับแต่ง event แต่ละรายการ */
+    .fc-event {
+        /* ลบ style ที่ทำให้ event มีลักษณะเหมือน text block ออก */
+        display: flex !important;
+        width: 100% !important; /* ให้ event มีความกว้างเต็มพื้นที่ */
+        justify-content: center !important; /* จัด content ภายใน event ให้อยู่กึ่งกลาง */
+        flex-grow: 0 !important; /* ป้องกันไม่ให้ event ขยายจนเกินไป */
+        flex-shrink: 0 !important; /* ป้องกันไม่ให้ event หด */
+        margin: 2px 0 !important;
+        border-radius: 4px !important;
+        padding: 0 !important;
+    }
+
+    /* กำหนดขนาดและรูปทรงให้กับ event ที่มี clip-path */
+    .event-dividend,
+    .event-purchasable,
+    .event-sellable {
+        width: 20px !important;
+        height: 12px !important;
+        clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%) !important;
+        margin: 2px 0 !important; /* เพิ่มระยะห่างระหว่าง event */
+    }
+
+    /* ลบโค้ดที่ซ้ำซ้อนหรือขัดแย้งออก */
+    .fc-event-main {
+        display: none !important; /* ซ่อนส่วน main ของ event เพื่อใช้แค่สีเป็น marker */
+    }
+
+
+    .fc .fc-multimonth {
+        border: none !important;
+        display: flex;
+        flex-wrap: wrap;
+        overflow-x: hidden; /* ซ่อนแถบเลื่อนแนวนอน */
+        overflow-y: scroll; /* ทำให้สามารถ scroll แนวตั้งได้ */
+        /* ซ่อน scrollbar บน Chrome, Safari, และ Edge */
+        -ms-overflow-style: none; /* IE and Edge (เวอร์ชันเก่า) */
+        scrollbar-width: none; /* Firefox */
+    }
+
+        /* เพิ่มเติมสำหรับ Chrome, Safari, และ Edge */
+        .fc .fc-multimonth::-webkit-scrollbar {
+            display: none;
+        }
+    /* จัดการกับ event ที่เป็น holiday */
+    .event-holiday {
+        background-color: #ffc107 !important;
+        color: #ffffff !important;
+        border-radius: 4px !important;
+        border: none !important;
+        padding: 2px 4px !important;
+        width: 100% !important; /* ให้ holiday event มีความกว้างเต็มพื้นที่ */
+        text-align: center !important;
+        font-size: 0.8em !important;
+    }
+
+    .fc-daygrid-day:not(.fc-day-other) {
+        cursor: pointer;
+    }
+
+        /* เพิ่มสไตล์เมื่อ hover บนวันที่เพื่อการแสดงผลที่ดีขึ้น */
+        .fc-daygrid-day:not(.fc-day-other):hover {
+            background-color: #f0f0f0; /* เปลี่ยนสีพื้นหลังเล็กน้อยเมื่อ hover */
+            /* สามารถเพิ่มสไตล์อื่นๆ ได้ตามต้องการ */
+        }
+
+    /* สไตล์สำหรับวันที่ที่ถูกคลิก */
+    .fc-day-today .fc-daygrid-day-number::after {
+        /* โค้ดเดิมสำหรับวงกลมสีเหลืองใสของวันที่ปัจจุบัน */
+        /* ... */
+    }
+
+    /* สร้างสไตล์ใหม่สำหรับวันที่ที่ถูกคลิก */
+    .clicked-day .fc-daygrid-day-number::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 30px;
+        height: 30px;
+        background-color: #ffc107; /* เปลี่ยนเป็นสีเหลืองทึบ */
+        border-radius: 50%;
+        z-index: -1;
+    }
+       
+</style>
+<style>
+    /* CSS สำหรับ Custom Select Search */
+    .custom-select-container {
+        position: relative;
+        width: 300px; /* ปรับขนาดตามต้องการ */
+        font-family: Arial, sans-serif;
+    }
+
+    .selected-item {
+        position: relative;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 8px 12px;
+        background-color: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+    }
+
+        .selected-item input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding-right: 25px; /* เผื่อที่สำหรับปุ่ม x */
+            background-color: transparent;
+            cursor: pointer;
+        }
+
+    .clear-button {
+        position: absolute;
+        right: 10px;
+        cursor: pointer;
+        color: #999;
+        font-size: 1.2em;
+    }
+
+    .search-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        border-top: none;
+        border-radius: 0 0 5px 5px;
+        background-color: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none; /* ซ่อน dropdown เริ่มต้น */
+    }
+
+    .search-options .option-item {
+        padding: 10px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid #eee;
+    }
+
+        .search-options .option-item:hover {
+            background-color: #f0f0f0;
+        }
+
+    /* ซ่อน scrollbar แต่ยัง scroll ได้ */
+    .search-dropdown {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+        .search-dropdown::-webkit-scrollbar {
+            display: none;
+        }
+</style>
+
+
+
+
+
+<div id="app-container"></div>
+
+
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
 
-        new MultiSelectComponent('multiSelectContainer_@Model.optionTest1.InstanceId', {
-            submitUrl: '@Model.optionTest1.CustomSubmitUrl',
-            uncheckedAllSubId: 'uncheckedAllSub_@Model.optionTest1.InstanceId',
-            selectedCountId: 'selected-count_@Model.optionTest1.InstanceId',
-            selectedGlobalContainerId: 'selected-global-container_@Model.optionTest1.InstanceId',
-            submitButtonId: 'submitSelectedOptions_@Model.optionTest1.InstanceId'
-        });
-
-        new MultiSelectComponent('multiSelectContainer_@Model.optionTest2.InstanceId', {
-            submitUrl: '@Model.optionTest2.CustomSubmitUrl',
-            uncheckedAllSubId: 'uncheckedAllSub_@Model.optionTest2.InstanceId',
-            selectedCountId: 'selected-count_@Model.optionTest2.InstanceId',
-            selectedGlobalContainerId: 'selected-global-container_@Model.optionTest2.InstanceId',
-            submitButtonId: 'submitSelectedOptions_@Model.optionTest2.InstanceId'
-        });
-
-        new DirectSelectComponent('directSelectContainer_@Model.optionTest3.InstanceId', {
-            submitUrl: '@Model.optionTest3.CustomSubmitUrl',
-            selectItemSelector: '.direct-select-item',
-            selectedCountId: 'selected-count_@Model.optionTest3.InstanceId',
-            selectedDisplayContainerId: 'selected-display-container_@Model.optionTest3.InstanceId',
-            submitButtonId: 'submitSelectedOptions_@Model.optionTest3.InstanceId'
-        });
-    });
 </script>
+
+<div id='calendar'></div>
+
